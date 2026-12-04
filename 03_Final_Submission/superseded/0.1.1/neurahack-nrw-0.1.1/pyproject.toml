@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurahack"
+version = "0.1.1"
+description = "NeuraHack 2026 - Water Loss & Leak Prioritization Command Platform"
+requires-python = ">=3.11"
+dependencies = [
+  "jsonschema>=4.21",
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+  "numpy>=2.1",
+  "scikit-learn>=1.6",
+  "prometheus-client>=0.21",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.28", "psutil>=6"]
+
+[project.scripts]
+neurahack-ingest = "neurahack.ingest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.setuptools.package-data]
+neurahack = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

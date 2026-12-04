@@ -1,0 +1,17 @@
+.git
+.venv
+**/__pycache__
+.pytest_cache
+data/processed
+data/generated
+var
+logs
+docs
+tests
+scripts
+*.sqlite3
+*.db
+.env
+.env.*
+!.env.example
+.DS_Store

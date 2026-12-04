@@ -1,0 +1,302 @@
+{
+  "generated_at": "2026-12-04T06:39:43Z",
+  "note": "Offline validation. Labels are never read by ranking. Small label set: sanity check only, not an accuracy estimate. Baseline history is generated (see DATA_NOTE.md), which limits what these checks can show.",
+  "label_checks": [
+    {
+      "context": "baseline",
+      "dma_id": "DMA-GUL-014",
+      "ts": "2025-12-01T00:00:00Z",
+      "tag": "physical_leak_onset",
+      "source": "samples/dma_metrics.csv:5",
+      "expected": "loss pattern present",
+      "temporal_patterns": [
+        "apparent_loss_widening",
+        "night_flow_uplift",
+        "sustained_night_flow_drift"
+      ],
+      "temporal_score": 0.8766489117266175,
+      "temporal_confidence": 0.75,
+      "pass": true
+    },
+    {
+      "context": "baseline",
+      "dma_id": "DMA-DHN-003",
+      "ts": "2025-11-30T00:00:00Z",
+      "tag": "billing_batch_artifact",
+      "source": "samples/dma_metrics.csv:8",
+      "expected": "billing artifact flagged, no loss pattern",
+      "temporal_patterns": [
+        "billing_artifact_suspected"
+      ],
+      "temporal_score": 0.0,
+      "temporal_confidence": 0.5249999999999999,
+      "pass": true
+    },
+    {
+      "context": "baseline",
+      "dma_id": "DMA-MDP-007",
+      "ts": "2025-11-29T00:00:00Z",
+      "tag": "heat_demand_surge",
+      "source": "samples/dma_metrics.csv:11",
+      "expected": "demand increase flagged",
+      "temporal_patterns": [
+        "demand_increase"
+      ],
+      "temporal_score": 0.0,
+      "temporal_confidence": 0.75,
+      "pass": true
+    },
+    {
+      "context": "baseline",
+      "dma_id": "DMA-MDP-007",
+      "ts": "2025-11-30T00:00:00Z",
+      "tag": "physical_leak_onset",
+      "source": "samples/dma_metrics.csv:12",
+      "expected": "loss pattern present",
+      "temporal_patterns": [
+        "apparent_loss_widening",
+        "demand_increase",
+        "night_flow_uplift",
+        "sustained_night_flow_drift"
+      ],
+      "temporal_score": 1.0,
+      "temporal_confidence": 0.75,
+      "pass": true
+    },
+    {
+      "context": "baseline",
+      "dma_id": "DMA-MDP-007",
+      "ts": "2025-12-01T00:00:00Z",
+      "tag": "physical_leak_onset",
+      "source": "samples/dma_metrics.csv:13",
+      "expected": "loss pattern present",
+      "temporal_patterns": [
+        "apparent_loss_widening",
+        "demand_increase",
+        "night_flow_uplift",
+        "sustained_night_flow_drift"
+      ],
+      "temporal_score": 1.0,
+      "temporal_confidence": 0.75,
+      "pass": true
+    },
+    {
+      "context": "holdout",
+      "dma_id": "DMA-BRD-005",
+      "ts": "2025-12-02T00:00:00Z",
+      "tag": "physical_leak_onset",
+      "source": "samples/holdout_injection.csv:2",
+      "expected": "loss pattern present",
+      "temporal_patterns": [
+        "night_flow_uplift",
+        "sustained_night_flow_drift"
+      ],
+      "temporal_score": 0.7,
+      "temporal_confidence": 0.375,
+      "pass": true
+    },
+    {
+      "context": "holdout",
+      "dma_id": "DMA-UTT-011",
+      "ts": "2025-12-02T00:00:00Z",
+      "tag": "ok",
+      "source": "samples/holdout_injection.csv:3",
+      "expected": "no loss pattern (negative control)",
+      "temporal_patterns": [],
+      "temporal_score": 0.0,
+      "temporal_confidence": 0.375,
+      "pass": true
+    },
+    {
+      "context": "scenario A",
+      "dma_id": "DMA-JTR-002",
+      "ts": "2025-12-02T00:00:00Z",
+      "tag": "billing_batch_artifact",
+      "source": "scenarios/scenario_a_billing_spike/dma_metrics_overlay.csv:2",
+      "expected": "billing artifact flagged, no loss pattern",
+      "temporal_patterns": [
+        "billing_artifact_suspected"
+      ],
+      "temporal_score": 0.0,
+      "temporal_confidence": 0.5249999999999999,
+      "pass": true
+    },
+    {
+      "context": "scenario D",
+      "dma_id": "DMA-MDP-007",
+      "ts": "2025-12-02T00:00:00Z",
+      "tag": "physical_leak_onset",
+      "source": "scenarios/scenario_d_combined_stress/dma_metrics_overlay.csv:2",
+      "expected": "loss pattern present",
+      "temporal_patterns": [
+        "apparent_loss_widening",
+        "demand_increase",
+        "night_flow_uplift",
+        "sustained_night_flow_drift"
+      ],
+      "temporal_score": 1.0,
+      "temporal_confidence": 0.75,
+      "pass": true
+    },
+    {
+      "context": "scenario D",
+      "dma_id": "DMA-MDP-007",
+      "ts": "2025-12-03T00:00:00Z",
+      "tag": "heat_demand_surge",
+      "source": "scenarios/scenario_d_combined_stress/dma_metrics_overlay.csv:3",
+      "expected": "demand increase flagged",
+      "temporal_patterns": [
+        "apparent_loss_widening",
+        "demand_increase",
+        "night_flow_uplift",
+        "sustained_night_flow_drift"
+      ],
+      "temporal_score": 1.0,
+      "temporal_confidence": 0.75,
+      "pass": true
+    }
+  ],
+  "label_summary": {
+    "total": 10,
+    "pass": 10,
+    "fail": 0
+  },
+  "scenario_checks": [
+    {
+      "scenario": "A",
+      "expectation": "Billing spike treated as artifact, not physical loss; confidence adjusted",
+      "pass": true,
+      "observed": {
+        "patterns": [
+          "billing_artifact_suspected"
+        ],
+        "next_step": "meter_review",
+        "confidence": 0.5,
+        "priority": 1.3,
+        "rules": [
+          "P3"
+        ]
+      }
+    },
+    {
+      "scenario": "B",
+      "expectation": "Report-driven suspicion; verification-first; dedup; no over-certainty",
+      "pass": true,
+      "observed": {
+        "raw_reports": 10,
+        "unique_incidents": 6,
+        "rank": 3,
+        "confidence": 0.5,
+        "next_step": "verify_reports",
+        "rules": [
+          "P4"
+        ]
+      }
+    },
+    {
+      "scenario": "C",
+      "expectation": "Degraded mode per DMA; timestamps shown; no false high certainty",
+      "pass": true,
+      "observed": {
+        "degraded": [
+          "DMA-GUL-014",
+          "DMA-MDP-007"
+        ],
+        "GUL-014": [
+          0.45,
+          "medium"
+        ],
+        "MDP-007": [
+          0.35,
+          "low"
+        ],
+        "GUL-014 last live": "2025-12-01T14:32:00Z"
+      }
+    },
+    {
+      "scenario": "D",
+      "expectation": "Multi-cause narrative (heat demand + real leak)",
+      "pass": true,
+      "observed": {
+        "patterns": [
+          "apparent_loss_widening",
+          "demand_increase",
+          "night_flow_uplift",
+          "sustained_night_flow_drift"
+        ],
+        "hypothesis": "Suspected physical loss with concurrent demand increase (multi-cause)",
+        "rules": [
+          "P5"
+        ]
+      }
+    },
+    {
+      "scenario": "E",
+      "expectation": "Rank refresh after work order closure and normalised metrics (case closure: see tests/test_api.py)",
+      "pass": true,
+      "observed": {
+        "priority_before": 67.6,
+        "priority_after": 23.4,
+        "rank_before": 2,
+        "rank_after": 2
+      }
+    },
+    {
+      "scenario": "B+C",
+      "expectation": "B and C together on the same baseline",
+      "pass": true,
+      "observed": {
+        "mode": "degraded",
+        "top3": [
+          [
+            "DMA-GUL-014",
+            40.8,
+            0.45
+          ],
+          [
+            "DMA-MDP-007",
+            34.3,
+            0.35
+          ],
+          [
+            "DMA-DHN-003",
+            13.1,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "baseline",
+      "expectation": "DMAs with physical-loss labels in the starter data rank at the top",
+      "pass": true,
+      "observed": {
+        "top3": [
+          [
+            "DMA-MDP-007",
+            68.9,
+            "acoustic_verify"
+          ],
+          [
+            "DMA-GUL-014",
+            67.6,
+            "acoustic_verify"
+          ],
+          [
+            "DMA-JTR-002",
+            1.1,
+            "monitor"
+          ]
+        ]
+      }
+    }
+  ],
+  "scenario_summary": {
+    "total": 7,
+    "pass": 7
+  },
+  "leakage_check": {
+    "labels_removed": 5,
+    "ranking_identical": true
+  }
+}

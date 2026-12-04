@@ -1,0 +1,3 @@
+ab c=10: Failed requests: 0;Requests per second: 1449.48 [#/sec] (mean); 95% 8; 99% 9;
+ab c=25: Failed requests: 0;Requests per second: 1467.20 [#/sec] (mean); 95% 19; 99% 30;
+ab c=50: Failed requests: 0;Requests per second: 1461.55 [#/sec] (mean); 95% 37; 99% 50;

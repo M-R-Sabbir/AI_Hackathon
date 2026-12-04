@@ -1,0 +1,143 @@
+{
+  "generated_at": "2026-12-04T06:32:44Z",
+  "status_of_levels": "PROVISIONAL engineering levels; PDF requires only 'modest concurrency'",
+  "target": "http://127.0.0.1:8000",
+  "label": "docker compose app container (Docker Desktop VM), 1 worker",
+  "workload": "closed loop, no think time; 60% /api/queue, 25% /api/queue/{dma}, 10% /api/status, 5% /api/cases",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "python": "3.14.7",
+    "cpu_count_logical": 10,
+    "memory_gb": 16.0,
+    "note": "load generator and server on the same host"
+  },
+  "levels": [
+    {
+      "concurrent_users": 10,
+      "duration_s": 20.01,
+      "requests": 24462,
+      "successful": 24462,
+      "errors": 0,
+      "error_rate": 0.0,
+      "error_breakdown": {},
+      "throughput_rps": 1222.7,
+      "latency_ms": {
+        "min": 2.88,
+        "p50": 4.56,
+        "p90": 17.85,
+        "p95": 26.16,
+        "p99": 45.76,
+        "max": 101.42,
+        "mean": 8.18
+      },
+      "by_endpoint": {
+        "cases": {
+          "requests": 1245,
+          "p50_ms": 4.96,
+          "p95_ms": 28.07
+        },
+        "queue": {
+          "requests": 14655,
+          "p50_ms": 4.59,
+          "p95_ms": 26.17
+        },
+        "queue_item": {
+          "requests": 6148,
+          "p50_ms": 4.48,
+          "p95_ms": 25.06
+        },
+        "status": {
+          "requests": 2414,
+          "p50_ms": 4.36,
+          "p95_ms": 27.31
+        }
+      },
+      "server_process": null
+    },
+    {
+      "concurrent_users": 25,
+      "duration_s": 20.02,
+      "requests": 17428,
+      "successful": 17428,
+      "errors": 0,
+      "error_rate": 0.0,
+      "error_breakdown": {},
+      "throughput_rps": 870.6,
+      "latency_ms": {
+        "min": 4.18,
+        "p50": 18.87,
+        "p90": 64.2,
+        "p95": 85.02,
+        "p99": 137.4,
+        "max": 382.47,
+        "mean": 28.7
+      },
+      "by_endpoint": {
+        "cases": {
+          "requests": 869,
+          "p50_ms": 19.7,
+          "p95_ms": 90.08
+        },
+        "queue": {
+          "requests": 10429,
+          "p50_ms": 18.82,
+          "p95_ms": 86.13
+        },
+        "queue_item": {
+          "requests": 4346,
+          "p50_ms": 18.82,
+          "p95_ms": 81.61
+        },
+        "status": {
+          "requests": 1784,
+          "p50_ms": 18.75,
+          "p95_ms": 81.27
+        }
+      },
+      "server_process": null
+    },
+    {
+      "concurrent_users": 50,
+      "duration_s": 20.05,
+      "requests": 15740,
+      "successful": 15740,
+      "errors": 0,
+      "error_rate": 0.0,
+      "error_breakdown": {},
+      "throughput_rps": 785.1,
+      "latency_ms": {
+        "min": 6.34,
+        "p50": 43.98,
+        "p90": 138.69,
+        "p95": 186.44,
+        "p99": 302.6,
+        "max": 891.5,
+        "mean": 63.61
+      },
+      "by_endpoint": {
+        "cases": {
+          "requests": 772,
+          "p50_ms": 45.94,
+          "p95_ms": 184.44
+        },
+        "queue": {
+          "requests": 9489,
+          "p50_ms": 43.35,
+          "p95_ms": 184.44
+        },
+        "queue_item": {
+          "requests": 3897,
+          "p50_ms": 44.61,
+          "p95_ms": 191.35
+        },
+        "status": {
+          "requests": 1582,
+          "p50_ms": 45.18,
+          "p95_ms": 187.96
+        }
+      },
+      "server_process": null
+    }
+  ]
+}

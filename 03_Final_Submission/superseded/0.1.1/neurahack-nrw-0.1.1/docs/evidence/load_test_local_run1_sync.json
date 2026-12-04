@@ -1,0 +1,164 @@
+{
+  "generated_at": "2026-12-04T06:22:56Z",
+  "status_of_levels": "PROVISIONAL engineering levels; PDF requires only 'modest concurrency'",
+  "target": "http://127.0.0.1:8000",
+  "label": "local uvicorn, 1 worker",
+  "workload": "closed loop, no think time; 60% /api/queue, 25% /api/queue/{dma}, 10% /api/status, 5% /api/cases",
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "python": "3.14.7",
+    "cpu_count_logical": 10,
+    "memory_gb": 16.0,
+    "note": "load generator and server on the same host"
+  },
+  "levels": [
+    {
+      "concurrent_users": 10,
+      "duration_s": 30.0,
+      "requests": 49303,
+      "successful": 49303,
+      "errors": 0,
+      "error_rate": 0.0,
+      "error_breakdown": {},
+      "throughput_rps": 1643.2,
+      "latency_ms": {
+        "min": 2.78,
+        "p50": 5.02,
+        "p90": 7.0,
+        "p95": 12.51,
+        "p99": 30.39,
+        "max": 96.33,
+        "mean": 6.08
+      },
+      "by_endpoint": {
+        "cases": {
+          "requests": 2453,
+          "p50_ms": 4.84,
+          "p95_ms": 12.08
+        },
+        "queue": {
+          "requests": 29547,
+          "p50_ms": 5.1,
+          "p95_ms": 12.67
+        },
+        "queue_item": {
+          "requests": 12422,
+          "p50_ms": 4.93,
+          "p95_ms": 12.34
+        },
+        "status": {
+          "requests": 4881,
+          "p50_ms": 4.83,
+          "p95_ms": 12.05
+        }
+      },
+      "server_process": {
+        "cpu_percent_mean": 91.4,
+        "cpu_percent_max": 103.1,
+        "rss_mb_mean": 148.8,
+        "rss_mb_max": 148.8,
+        "samples": 60,
+        "note": "psutil cpu_percent of the server process; 100% = one full core"
+      }
+    },
+    {
+      "concurrent_users": 25,
+      "duration_s": 30.02,
+      "requests": 25648,
+      "successful": 25648,
+      "errors": 0,
+      "error_rate": 0.0,
+      "error_breakdown": {},
+      "throughput_rps": 854.3,
+      "latency_ms": {
+        "min": 4.33,
+        "p50": 13.54,
+        "p90": 71.31,
+        "p95": 98.78,
+        "p99": 167.88,
+        "max": 497.62,
+        "mean": 29.25
+      },
+      "by_endpoint": {
+        "cases": {
+          "requests": 1283,
+          "p50_ms": 13.47,
+          "p95_ms": 98.8
+        },
+        "queue": {
+          "requests": 15348,
+          "p50_ms": 13.55,
+          "p95_ms": 98.48
+        },
+        "queue_item": {
+          "requests": 6447,
+          "p50_ms": 13.55,
+          "p95_ms": 97.85
+        },
+        "status": {
+          "requests": 2570,
+          "p50_ms": 13.28,
+          "p95_ms": 101.8
+        }
+      },
+      "server_process": {
+        "cpu_percent_mean": 49.0,
+        "cpu_percent_max": 65.8,
+        "rss_mb_mean": 149.4,
+        "rss_mb_max": 149.5,
+        "samples": 60,
+        "note": "psutil cpu_percent of the server process; 100% = one full core"
+      }
+    },
+    {
+      "concurrent_users": 50,
+      "duration_s": 30.07,
+      "requests": 25969,
+      "successful": 25969,
+      "errors": 0,
+      "error_rate": 0.0,
+      "error_breakdown": {},
+      "throughput_rps": 863.7,
+      "latency_ms": {
+        "min": 7.11,
+        "p50": 38.02,
+        "p90": 131.2,
+        "p95": 175.27,
+        "p99": 285.0,
+        "max": 1096.77,
+        "mean": 57.83
+      },
+      "by_endpoint": {
+        "cases": {
+          "requests": 1274,
+          "p50_ms": 37.27,
+          "p95_ms": 175.76
+        },
+        "queue": {
+          "requests": 15657,
+          "p50_ms": 38.39,
+          "p95_ms": 175.81
+        },
+        "queue_item": {
+          "requests": 6472,
+          "p50_ms": 36.86,
+          "p95_ms": 171.83
+        },
+        "status": {
+          "requests": 2566,
+          "p50_ms": 38.7,
+          "p95_ms": 176.08
+        }
+      },
+      "server_process": {
+        "cpu_percent_mean": 49.6,
+        "cpu_percent_max": 58.5,
+        "rss_mb_mean": 149.3,
+        "rss_mb_max": 149.5,
+        "samples": 60,
+        "note": "psutil cpu_percent of the server process; 100% = one full core"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# OS / editor
+.DS_Store
+__MACOSX/
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+
+# Secrets and local runtime state
+.env
+*.env.local
+*.sqlite
+*.db
+logs/
+data/processed/
+var/

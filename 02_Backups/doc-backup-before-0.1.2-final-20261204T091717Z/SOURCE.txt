@@ -1,0 +1,1 @@
+Source: 01_project main @ 5c06339389f6e6d926f16b4de70c0859bd072040, copied 20261204T091717Z (UTC) before documentation edits for the 0.1.2-final candidate.

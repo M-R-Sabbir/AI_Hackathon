@@ -1,0 +1,47 @@
+# ApacheBench cross-check, GET /api/queue, keep-alive, 10 s per level, same host. Run 2026-12-04T06:27:13Z
+# server: local uvicorn, 1 worker; Apple M5, 10 logical CPUs
+## concurrency 10
+Complete requests:      16538
+Failed requests:        0
+Requests per second:    1653.34 [#/sec] (mean)
+Time per request:       6.048 [ms] (mean)
+Time per request:       0.605 [ms] (mean, across all concurrent requests)
+  50%      6
+  66%      6
+  75%      6
+  80%      6
+  90%      6
+  95%      6
+  98%      6
+  99%     10
+server ps (%cpu rss_kb) sampled during run:  97.9 142720
+## concurrency 25
+Complete requests:      16905
+Failed requests:        0
+Requests per second:    1689.19 [#/sec] (mean)
+Time per request:       14.800 [ms] (mean)
+Time per request:       0.592 [ms] (mean, across all concurrent requests)
+  50%     14
+  66%     15
+  75%     15
+  80%     15
+  90%     15
+  95%     15
+  98%     21
+  99%     30
+server ps (%cpu rss_kb) sampled during run:  98.9 142720
+## concurrency 50
+Complete requests:      17253
+Failed requests:        0
+Requests per second:    1724.04 [#/sec] (mean)
+Time per request:       29.002 [ms] (mean)
+Time per request:       0.580 [ms] (mean, across all concurrent requests)
+  50%     28
+  66%     29
+  75%     29
+  80%     29
+  90%     29
+  95%     30
+  98%     44
+  99%     45
+server ps (%cpu rss_kb) sampled during run:  99.3 142752

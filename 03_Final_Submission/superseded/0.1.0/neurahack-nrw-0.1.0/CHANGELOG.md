@@ -1,0 +1,33 @@
+# Changelog
+
+## 0.1.0 (2026-12-04)
+
+### Ingestion (commit b7423a3)
+
+- Schema-driven ingestion against the official JSON Schemas (draft 2020-12) with strict UTC timestamps.
+- Every row is accounted for: accepted, updated, rejected with reason codes, or identical duplicate.
+- Lineage on every row. `ground_truth_tag` is moved out of the records into validation labels.
+- Data quirks handled: pipe-separated flags, literal `null`, missing newline, reports without a hint.
+- Scenario replay A–E, including the C overlay semantics and the E work-order merge with an audit entry.
+- Official `invalid_ingest.csv` test (6 of 6 rejected) and holdout test on a copy.
+- Generated 35-day history (280 rows, seeded, labelled `origin=generated`).
+- JSON logs with PII redaction; quality reports (JSON and Markdown); `neurahack-ingest` CLI.
+
+### Intelligence, API and UI (commit a53c173)
+
+- Four roles: temporal (robust z and CUSUM), hydraulic (pressure, feed state, work-order age), citizen reports (TF-IDF dedup, clustering, gazetteer, BN/EN/Banglish) and impact (multi-criteria).
+- Fusion policy P1–P6 with confidence caps, `review_required` and no auto-dispatch. Fallback ranker.
+- Capacity-aware crew suggestions. EN and BN template explanations bound to evidence.
+- FastAPI service: queue, evidence, cases (SQLite, append-only audit, CSV export), scenarios, admin toggles, `/health`, `/ready`, `/metrics`.
+- Static operator UI: queue and detail, SVG map, cases, data and scenarios, system and resilience.
+
+### Deployment, observability and load (commit e087425)
+
+- Dockerfile (non-root, healthcheck) and docker compose with an optional Prometheus and Grafana profile.
+- Load tester with measured results (local and Docker), cross-checked with ApacheBench.
+- **Fix:** a crew already held by an active case was counted twice in the suggestions.
+
+### Documentation and validation (commit aebc7b2 and later)
+
+- Complete document set (see README).
+- `scripts/validate.py` for offline label, scenario and leakage checks.

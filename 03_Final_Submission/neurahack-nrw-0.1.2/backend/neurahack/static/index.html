@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NRW Command Platform</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <strong>NRW Command</strong>
+    <span class="sub">Water loss &amp; leak prioritization (synthetic data)</span>
+  </div>
+  <div id="statusChips" class="chips" aria-live="polite"></div>
+  <div class="actor">
+    <label for="actorRole">Acting as</label>
+    <select id="actorRole">
+      <option value="coordinator">Control room coordinator</option>
+      <option value="crew_lead">Crew / leak detection lead</option>
+      <option value="nrw_analyst">NRW analyst</option>
+    </select>
+    <input id="actorName" value="operator-01" maxlength="40" aria-label="Operator name (synthetic)">
+  </div>
+</header>
+<div id="banner" class="banner" hidden></div>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="queue" class="active">Ranked queue</button>
+  <button role="tab" data-tab="map">Map</button>
+  <button role="tab" data-tab="cases">Cases</button>
+  <button role="tab" data-tab="data">Data &amp; scenarios</button>
+  <button role="tab" data-tab="system">System &amp; resilience</button>
+</nav>
+
+<main>
+  <section id="tab-queue" class="tab active">
+    <div class="split">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Investigation queue</h2>
+          <label class="inline"><input type="checkbox" id="hideMonitor"> hide "monitor" items</label>
+        </div>
+        <div class="table-wrap"><table id="queueTable" class="queue"></table></div>
+        <div id="crewPlan" class="muted small"></div>
+      </div>
+      <div class="panel detail" id="detail"><p class="muted">Select a queue item to see evidence, conflicts and the explanation.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-map" class="tab">
+    <div class="split">
+      <div class="panel"><h2>Ward / DMA context</h2><div id="map"></div>
+        <p class="muted small">Polygons exist for 2 of 8 DMAs in the Data_Pack; other DMAs are shown at their centroid. Circle size = priority, colour = confidence band. Squares = critical sites.</p></div>
+      <div class="panel" id="mapSide"><p class="muted">Click a DMA.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-cases" class="tab">
+    <div class="split">
+      <div class="panel">
+        <div class="panel-head"><h2>Cases</h2><a href="/api/audit/export.csv" class="btn-link">Export audit CSV</a></div>
+        <div class="table-wrap"><table id="caseTable"></table></div>
+      </div>
+      <div class="panel" id="caseDetail"><p class="muted">Open a case from the queue, or select one here.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-data" class="tab">
+    <div class="grid2">
+      <div class="panel">
+        <h2>Scenario replay</h2>
+        <p class="muted small">Applies the official Data_Pack scenario files through the same validated ingest path. Requires the admin token (System tab).</p>
+        <div id="scenarioList"></div>
+        <div class="row"><button id="resetBtn" class="secondary">Reset to baseline</button>
+          <label class="inline"><input type="checkbox" id="resetCases"> also clear cases</label></div>
+        <pre id="scenarioOut" class="out" hidden></pre>
+      </div>
+      <div class="panel">
+        <h2>Ingest checks</h2>
+        <button id="invalidBtn">Run official invalid_ingest.csv test</button>
+        <pre id="invalidOut" class="out" hidden></pre>
+        <h3>Upload CSV (validated, admin)</h3>
+        <div class="row"><select id="uploadTable"><option>dma_metrics</option><option>citizen_reports</option><option>work_orders</option><option>pressure_events</option></select>
+          <button id="uploadBtn">Validate &amp; ingest</button></div>
+        <textarea id="uploadText" rows="4" placeholder="dma_id,ts,metered_consumption_kl,night_flow_kl_h,inflow_kl,data_quality_flags,ground_truth_tag"></textarea>
+        <pre id="uploadOut" class="out" hidden></pre>
+      </div>
+      <div class="panel wide">
+        <h2>Ingest runs &amp; data quality</h2>
+        <div id="runs"></div>
+      </div>
+      <div class="panel wide">
+        <h2>Citizen reports (NLP view)</h2>
+        <div class="table-wrap"><table id="reportTable"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-system" class="tab">
+    <div class="grid2">
+      <div class="panel">
+        <h2>Health</h2>
+        <pre id="readyOut" class="out"></pre>
+        <p class="small"><a href="/metrics" target="_blank" rel="noopener">Prometheus metrics</a> · <a href="/docs" target="_blank" rel="noopener">API docs</a></p>
+      </div>
+      <div class="panel">
+        <h2>Resilience controls (admin)</h2>
+        <label for="adminToken">Admin token</label>
+        <div class="row"><input id="adminToken" type="password" autocomplete="off" placeholder="from .env NEURAHACK_ADMIN_TOKEN"><button id="saveToken" class="secondary">Use</button></div>
+        <div id="roleToggles"></div>
+        <div class="row"><button id="fusionBtn" class="warn">Simulate model/fusion service down</button></div>
+        <div class="row"><button id="dbBtn" class="warn">Simulate case DB outage</button></div>
+        <pre id="adminOut" class="out" hidden></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
